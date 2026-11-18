@@ -3,7 +3,7 @@ __pycache__/
 .venv/
 venv/
 
-# arquivos de teste sao gerados por gerar_arquivo.py, nao versionados
+# conteudo servido e baixado nao entra no repositorio (coloque seus arquivos em arquivos/)
 arquivos/*
 !arquivos/.gitkeep
 downloads/*
@@ -11,3 +11,7 @@ downloads/*
 
 .vscode/
 .idea/
+
+# documentos pessoais de planejamento — nao entram no repositorio nem no .zip
+ROTEIRO_VIDEO.md
+CHECKLIST_ENTREGA.md
