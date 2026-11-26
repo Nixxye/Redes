@@ -1,0 +1,24 @@
+enable
+configure terminal
+!
+! --- Cenario 2B: Router 1941 (router-on-a-stick) ---
+! Liga a interface fisica (sem IP: os IPs ficam nas subinterfaces)
+interface gigabitEthernet 0/0
+ no shutdown
+exit
+!
+! Subinterface da VLAN 10: marca dot1Q 10 e vira o gateway 192.168.10.1
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+!
+! Subinterface da VLAN 20: marca dot1Q 20 e vira o gateway 192.168.20.1
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+end
+!
+! Verificacao (print): as subinterfaces .10 e .20 devem aparecer "up / up"
+show ip interface brief

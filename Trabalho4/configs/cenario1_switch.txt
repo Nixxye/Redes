@@ -1,0 +1,26 @@
+enable
+configure terminal
+!
+! --- Cenario 1: VLANs em um unico switch ---
+! Cria a VLAN 10 (Professores) e a VLAN 20 (Alunos)
+vlan 10
+ name Professores
+vlan 20
+ name Alunos
+exit
+!
+! Portas Fa0/1 e Fa0/2 = acesso na VLAN 10 (PC1 e PC2)
+interface range fastEthernet 0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+exit
+!
+! Portas Fa0/3 e Fa0/4 = acesso na VLAN 20 (PC3 e PC4)
+interface range fastEthernet 0/3 - 4
+ switchport mode access
+ switchport access vlan 20
+exit
+end
+!
+! Verificacao (tire o print desta tela)
+show vlan brief

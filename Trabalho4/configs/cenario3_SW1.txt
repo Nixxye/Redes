@@ -1,0 +1,30 @@
+enable
+!
+! ===== Cenario 3 (opcional): STP e tempestade de broadcast =====
+! SALVE O .pkt ANTES. Deve existir um SEGUNDO cabo Cross-Over criando o laco
+! (ex.: SW1 Gig0/2 <-> SW2 Gig0/2, alem do Gig0/1 do cenario 2A).
+!
+! ---- PARTE 1: STP ligado (padrao) - so observar ----
+! Uma porta deve aparecer em BLK (Blocking) e um switch como Root Bridge.
+! Tire o print desta tela.
+show spanning-tree vlan 10
+!
+!
+! ---- PARTE 2: desligar o STP para demonstrar a tempestade ----
+! ATENCAO: cole o bloco abaixo nos DOIS switches (SW1 e SW2).
+! Depois, de um PC, use "ping" para um IP inexistente da rede dele (gera broadcast)
+! e rode "show mac address-table" varias vezes: a tabela fica instavel (tempestade).
+!
+! configure terminal
+! no spanning-tree vlan 10
+! no spanning-tree vlan 20
+! end
+! clear mac address-table dynamic
+!
+!
+! ---- PARTE 3: reabilitar o STP ao final (nos DOIS switches) ----
+!
+! configure terminal
+! spanning-tree vlan 10
+! spanning-tree vlan 20
+! end

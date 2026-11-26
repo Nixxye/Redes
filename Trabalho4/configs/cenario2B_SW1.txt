@@ -1,0 +1,13 @@
+enable
+configure terminal
+!
+! --- Cenario 2B: SW1 -> porta do roteador vira trunk ---
+! Gig0/2 liga no Router (Gig0/0). Precisa ser trunk para levar as 2 VLANs ao roteador.
+interface gigabitEthernet 0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+exit
+end
+!
+! Verificacao (print): Gig0/1 e Gig0/2 como trunk
+show interfaces trunk

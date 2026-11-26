@@ -1,0 +1,34 @@
+enable
+configure terminal
+!
+! --- Cenario 2A: SW2 (igual ao SW1, so muda o hostname) ---
+hostname SW2
+!
+! Cria as VLANs
+vlan 10
+ name Professores
+vlan 20
+ name Alunos
+exit
+!
+! Fa0/1 = acesso VLAN 10 (PC3)
+interface fastEthernet 0/1
+ switchport mode access
+ switchport access vlan 10
+exit
+!
+! Fa0/3 = acesso VLAN 20 (PC4)
+interface fastEthernet 0/3
+ switchport mode access
+ switchport access vlan 20
+exit
+!
+! Gig0/1 = TRUNK para o SW1
+interface gigabitEthernet 0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+exit
+end
+!
+! Verificacao (print): deve listar Gig0/1 com as VLANs 10,20
+show interfaces trunk
